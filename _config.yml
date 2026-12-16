@@ -1,0 +1,9 @@
+title: Tashi D
+url: https://tashiikid.github.io
+baseurl: ""
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

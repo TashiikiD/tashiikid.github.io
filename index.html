@@ -1,0 +1,66 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tashi D — Selected work</title>
+  <meta name="description" content="Interactive projects, experiments and presentations by Tashi D.">
+  <link rel="canonical" href="https://tashiikid.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tashi D — Selected work">
+  <meta property="og:description" content="Explore my projects, read the presentations and see the results for yourself.">
+  <meta property="og:url" content="https://tashiikid.github.io/">
+  <meta property="og:image" content="https://tashiikid.github.io/assets/portfolio.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <a href="./" class="signature"><img src="assets/mark.svg" alt="" width="36" height="36">Tashi D</a>
+  <a class="profile" href="https://github.com/TashiikiD">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</header>
+<main>
+  <h1>Selected <em>work</em></h1>
+  {% for project in site.data.projects %}
+  <article>
+    <a class="cover" href="{{ project.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ project.slug }}/{{ project.cover }}" alt="{{ project.alt | escape }}" {% unless forloop.first %}loading="lazy"{% endunless %}></a>
+    <div class="info">
+      <div class="meta">{{ project.category | escape }} <span>/</span> {{ project.year }}</div>
+      <h2><a href="{{ project.slug }}/">{{ project.title | escape }}</a></h2>
+      <p>{{ project.summary | escape }}</p>
+      <div class="actions">
+        <a class="open" href="{{ project.slug }}/">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <button type="button" data-copy="{{ project.slug }}/" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy link</span></button>
+      </div>
+      <div class="files">
+        {% if project.pdf %}<a href="{{ project.slug }}/{{ project.pdf }}">Read PDF ↗</a>{% endif %}
+        {% if project.image %}<a href="{{ project.slug }}/{{ project.image }}" download>Save image ↓</a>{% endif %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</main>
+<script>
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    button.hidden = false;
+    const label = button.querySelector('span');
+    let timer;
+    button.onclick = async () => {
+      const url = new URL(button.dataset.copy, location.href).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = 'Copied!';
+        clearTimeout(timer);
+        timer = setTimeout(() => label.textContent = 'Copy link', 2500);
+      } catch {
+        window.prompt('Copy this project link', url);
+      }
+    };
+  });
+</script>
+</body>
+</html>
