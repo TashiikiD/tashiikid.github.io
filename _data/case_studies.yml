@@ -1,3 +1,13 @@
+- title: Human–Agent Design Studios
+  slug: design-studios
+  category: Systems design
+  year: 2026
+  summary: I built four studios where designers and AI agents can explore complex games together. Try a visual design round, run two versions of a river system and share the moment they diverge.
+  cover: /design-studios/cover.jpg
+  alt: The Human–Agent Design Studios field guide with mint and lime curves on a dark teal cover.
+  pdf: Design-Studio-Guide.pdf
+  brief: Studio-Agent-Brief.md
+  image: share.jpg
 - title: Astra vs Opus
   slug: astra-vs-opus
   category: Computational physics

@@ -1,6 +1,6 @@
 # Tashi D · Personal lab
 
-[Homepage](https://tashiikid.github.io/) · [Projects](https://tashiikid.github.io/projects/) · [Case studies](https://tashiikid.github.io/case-studies/) · [Loopweft](https://tashiikid.github.io/loopweft/) · [Astra vs Opus](https://tashiikid.github.io/astra-vs-opus/)
+[Homepage](https://tashiikid.github.io/) · [Projects](https://tashiikid.github.io/projects/) · [Case studies](https://tashiikid.github.io/case-studies/) · [Loopweft](https://tashiikid.github.io/loopweft/) · [Human–Agent Design Studios](https://tashiikid.github.io/design-studios/) · [Astra vs Opus](https://tashiikid.github.io/astra-vs-opus/)
 
 GitHub Pages builds the site with Jekyll from the root of `main`. The homepage features Loopweft. Projects are tools, games and systems I build. Case studies document experiments I run with AI agents. Each section shows entries in the order of its own list. Adding an entry leaves the homepage feature unchanged.
 
@@ -9,7 +9,7 @@ GitHub Pages builds the site with Jekyll from the root of `main`. The homepage f
 1. Give the project a short, unique folder name like `wave-study`. This becomes its permanent URL at `https://tashiikid.github.io/wave-study/`.
 2. Put the presentation in that folder as `index.html`. Include a cover image and any files it uses. Use relative paths like `images/chart.svg` and link back with `/projects/` or `/case-studies/`. A self-contained HTML file works too.
 3. [Upload the folder](https://github.com/TashiikiD/tashiikid.github.io/upload/main) and commit it to `main`. Only include material you want to make public.
-4. Edit [the project list](https://github.com/TashiikiD/tashiikid.github.io/edit/main/_data/projects.yml) or [the case study list](https://github.com/TashiikiD/tashiikid.github.io/edit/main/_data/case_studies.yml). Paste an entry like this at the top, replacing the example text and filenames. Keep the indentation. Omit the last two lines if you don’t have those downloads.
+4. Edit [the project list](https://github.com/TashiikiD/tashiikid.github.io/edit/main/_data/projects.yml) or [the case study list](https://github.com/TashiikiD/tashiikid.github.io/edit/main/_data/case_studies.yml). Paste an entry like this at the top, replacing the example text and filenames. Keep the indentation. The download fields are optional. Use `brief` for a companion agent brief.
 
 ```yaml
 - title: "Wave study"
@@ -21,6 +21,7 @@ GitHub Pages builds the site with Jekyll from the root of `main`. The homepage f
   alt: "Ripples spreading outward from two points on a pond."
   pdf: presentation.pdf
   image: comparison.png
+  brief: Agent-Brief.md
 ```
 
 5. Commit the list to `main`. Check the [Pages deployment](https://github.com/TashiikiD/tashiikid.github.io/actions) and open the section you updated. Use **Copy link** to share the new piece.

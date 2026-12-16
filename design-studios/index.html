@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human–Agent Design Studios · Tashi D</title>
+<meta name="description" content="Building shared tools for humans and agents to explore emergent behavior in games. Compare two simulations, read the illustrated field guide and adapt the agent brief.">
+<meta name="theme-color" content="#0b2429">
+<link rel="canonical" href="https://tashiikid.github.io/design-studios/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Human–Agent Design Studios · Building human–agent design studios">
+<meta property="og:description" content="Inside four tools I built for designing complex games with AI agents. Try a visual design round and take the field guide.">
+<meta property="og:url" content="https://tashiikid.github.io/design-studios/">
+<meta property="og:image" content="https://tashiikid.github.io/design-studios/share.jpg">
+<meta property="og:image:alt" content="Designing for emergence with the illustrated Human–Agent Design Studios guide.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="study.css">
+<script defer src="study.js"></script>
+</head>
+<body id="top">
+<header>
+  <nav class="wrap">
+    <a href="../case-studies/" class="back"><span aria-hidden="true">←</span> Case studies</a>
+    <a href="#findings">Inside the studios</a><a href="#experiment">Try the studio</a>
+    <a href="#resources">Guide &amp; brief <span aria-hidden="true">↓</span></a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap opening">
+    <div class="lead">
+      <div class="label"><i class="mark" aria-hidden="true"></i> Four design tools &nbsp; / &nbsp; Field guide 02</div>
+      <h1>Human–Agent<br><em>Design Studios</em></h1>
+      <p>I build tools that let me design complex games with AI agents. We can question a feedback loop, run competing versions of a rule and point to the exact moment their worlds diverge.</p>
+      <div class="actions"><a class="button" href="#experiment">Try the studio <span aria-hidden="true">↓</span></a><a href="Design-Studio-Guide.pdf">Read the guide <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="art">
+      <div class="lines"></div>
+      <a class="book" href="Design-Studio-Guide.pdf" aria-label="Open Human–Agent Design Studios, the 16-page PDF">
+        <img src="page-1.jpg" alt="Cover of Human–Agent Design Studios, edition 02" fetchpriority="high" width="490" height="663">
+      </a>
+    </div>
+  </div>
+</section>
+<section class="paper" id="findings">
+  <div class="wrap block">
+    <div class="label">01 &nbsp; / &nbsp; Inside the studios</div>
+    <h2>A shared place to think in systems</h2>
+    <p class="intro">My first studio grew out of a game about the Polycrisis. Water, forests, food and health affect each other across regions and over time. I needed a way to follow those connections with an agent and disagree about what they meant.</p>
+    <div class="blueprint">
+      <div><div class="label">The designer</div><h3>I work in the browser</h3><p>I can select an arrow on a feedback loop, inspect the calculation behind it and mark where the relationship still needs evidence.</p></div>
+      <div class="shared"><div class="label">Shared record</div><h3>One reading</h3><p>Run · region · day<br>Signal · unit · control</p></div>
+      <div><div class="label">The agent</div><h3>It works from the CLI</h3><p>The agent can reopen that reading from the command line, compare it with an unchanged run and attach its findings to the same issue.</p></div>
+    </div>
+    <p class="intro">I added visual Q&amp;A so we could make decisions in that workspace, too. An agent lays out the assumptions and trade-offs. I can ask for evidence while my other answers stay in draft. When I submit, the agent gets a versioned brief. Approving a change is a separate step.</p>
+    <div class="cases">
+      <article><div class="figure"><b>02</b> Shared editing</div>
+        <h3>Keep both drafts</h3>
+        <p>In a progression game, the designer and agent can open the same branching design in different editors. If both save changes, the workspace preserves the local draft and flags overlapping edits for review.</p>
+        <p class="lesson">Comments stay attached to the version that prompted them, even after the design moves on.</p>
+      </article>
+      <article><div class="figure"><b>03</b> Paired replay</div>
+        <h3>Inspect the first split</h3>
+        <p>In an adventure game, a designer saves a proposed rule. An agent can replay it beside the original from the same starting state and seed. Both can inspect the first changed event and the first different random draw.</p>
+        <p class="lesson">The studio replays the result before exporting a proposed patch for review.</p>
+      </article>
+      <article><div class="figure"><b>04</b> Team review</div>
+        <h3>Pass the investigation on</h3>
+        <p>In an ecosystem game, an agent can claim a task, test a disruption and hand a recovery scenario to another agent. The designer reviews the proposed rule and test before implementation.</p>
+        <p class="lesson">When the underlying design changes, the studio can flag an outdated review and ask for a fresh decision.</p>
+      </article>
+    </div>
+    <div class="takeaway"><div class="label">What carried over</div><p>Give people and agents different ways to work with the same evidence. Make it easy for either one to ask, “Which version were you looking at?”</p></div>
+  </div>
+</section>
+<section class="experiment" id="experiment">
+  <div class="wrap block">
+    <div class="label">02 &nbsp; / &nbsp; Try a design round</div>
+    <h2>Who gets the river’s last water?</h2>
+    <p class="intro">You’re designing a river management game. A settlement wants six units of water a day. The same water then flows through a habitat that needs at least three units. Which experience should the game reward?</p>
+    <p class="source">A self-contained example with invented rules. The agent messages are scripted and a sample answer is preselected. Your choices stay in this tab.</p>
+    <noscript><p>Open <a href="Design-Studio-Guide.pdf#page=13">page 13 of the guide</a> for the illustrated comparison. Enable JavaScript to try the controls.</p></noscript>
+    <div class="lab" hidden>
+      <div class="workbench">
+        <div class="questions">
+          <div class="label">Agent proposal</div>
+          <h3>Save wet-season flow?</h3>
+          <p>Three wet days bring 12 units each. Six dry days follow. We can store up to six units of surplus each wet day.</p>
+          <fieldset><legend>Storage rule</legend>
+            <label><input type="radio" name="storage" value="bank" checked> Store the surplus</label>
+            <label><input type="radio" name="storage" value="pass"> Let it all flow through</label>
+          </fieldset>
+          <fieldset id="follow"><legend>How much should we release per dry day?</legend>
+            <label><input type="radio" name="release" value="3" checked> 3 units · sustain the habitat</label>
+            <label><input type="radio" name="release" value="6"> 6 units · meet full demand first</label>
+          </fieldset>
+          <details class="ask"><summary>Ask the agent why it suggests three</summary>
+          <p>“With 18 in storage, releasing three could keep the river flowing for six days. The trade-off is that the settlement would never get its full six during the dry spell. I’d compare both outcomes.”</p></details>
+        </div>
+        <div class="proposal">
+          <div class="label">One river · Two readings</div>
+          <svg viewBox="0 0 400 220" aria-hidden="true">
+            <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#86d4b8"/></marker></defs>
+            <g fill="none" stroke="#86d4b8" stroke-width="2" marker-end="url(#arrow)">
+              <path d="M102 108H153"/><path d="M246 106C284 106 268 47 304 47"/><path d="M350 93V123"/>
+            </g>
+            <g fill="#123e42" stroke="#6da59c"><circle cx="57" cy="108" r="44"/><circle cx="200" cy="108" r="44" stroke="#dafa70"/><circle cx="350" cy="47" r="44"/><circle cx="350" cy="169" r="44"/></g>
+            <g fill="#e6fff2" text-anchor="middle" font-size="16"><text x="57" y="114">Inflow</text><text id="node" x="200" y="114" fill="#dafa70">Storage</text><text x="350" y="53">Town</text><text x="350" y="175">Habitat</text></g>
+          </svg>
+          <div class="label">Draft decision brief</div>
+          <p id="draft" aria-live="polite"></p>
+          <button class="button" id="run">Run comparison ↓</button>
+          <p class="source">Runs a local model. No changes are sent or applied.</p>
+        </div>
+      </div>
+      <section class="results" tabindex="-1" hidden aria-labelledby="outcome">
+        <div class="label">Matched replay &nbsp; / &nbsp; Nine days</div>
+        <h3 id="outcome"></h3>
+        <p id="result"></p>
+        <div class="key"><span><i></i> Reference · no storage</span><span><i></i> <span id="variant"></span></span></div>
+        <div id="chart"></div>
+        <div class="controls"><label for="day">Inspect <strong id="date">day 4</strong></label>
+          <div class="slide"><span>1</span><input type="range" min="1" max="9" value="4" id="day"><span>9</span></div>
+          <button type="button" id="save">Save reading ↓</button>
+        </div>
+        <p id="reading" role="status"></p>
+        <details><summary>Inspect the daily record and model</summary>
+          <p>Start with an empty reservoir. Inflow is 12 units on days 1–3 and zero thereafter. Store either six or zero each wet day. On dry days release the selected amount or the remaining reserve, whichever is smaller. There are no other losses or inflows.</p>
+          <p>The same river flow is assessed against both thresholds. Demand measures service at the settlement. The model assumes all that water continues downstream. It does not model consumption.</p>
+          <table><caption>Water units by day</caption><thead><tr><th scope="col">Day</th><th scope="col">Inflow</th><th scope="col">Stored at end</th><th scope="col">Flow</th><th scope="col">Reference</th></tr></thead><tbody></tbody></table>
+        </details>
+      </section>
+    </div>
+    <div class="handoff">
+      <h3>Back in the full studio</h3>
+      <ol>
+        <li><b>Point to a day.</b> I can share a reading, present it to a collaborator and follow the same chart as they move through time.</li>
+        <li><b>Challenge the premise.</b> Here I’d ask how much water the settlement consumes. An agent could trace the rule and bring a more realistic alternative back for discussion.</li>
+        <li><b>Review a change.</b> We pin the baseline before editing. The agent reruns the same conditions, and I review the differences and tests before accepting or rejecting the change.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="paper" id="resources">
+  <div class="wrap block">
+    <div class="label">03 &nbsp; / &nbsp; Resources</div>
+    <h2>Use it in your own studio</h2>
+    <div class="resources">
+      <div class="spread"><a href="Design-Studio-Guide.pdf#page=3" aria-label="Read about the studio architecture on PDF page 3"><img loading="lazy" width="490" height="663" src="page-3.jpg" alt="Diagram of the shared experiment record"></a><a href="Design-Studio-Guide.pdf#page=13" aria-label="Read the river experiment on PDF page 13"><img loading="lazy" width="490" height="663" src="page-13.jpg" alt="Matched river flows under two release rules"></a></div>
+      <div class="downloads">
+        <article><div class="label">PDF &nbsp; / &nbsp; 16 pages</div><h3>Illustrated field guide</h3><p>See how the four studios work, from a visual question round to a replayable experiment and a design review. Includes a worked river model.</p><div class="actions"><a class="button" href="Design-Studio-Guide.pdf" download>Download PDF <span aria-hidden="true">↓</span></a><a href="Design-Studio-Guide.pdf">Read online ↗</a></div></article>
+        <article><div class="label">Markdown &nbsp; / &nbsp; Template</div><h3>Agent brief</h3><p>Give an agent one system to trace, a rule to vary and a design question. Ask for a playable comparison you can both reopen.</p>
+        <div class="actions"><a class="button" href="Studio-Agent-Brief.md" download>Download brief <span aria-hidden="true">↓</span></a><button id="copy" hidden>Copy brief</button></div>
+        <p class="feedback" role="status"></p><textarea id="manual" hidden readonly aria-label="Agent brief to copy"></textarea></article>
+        <article><div class="label">Codex &nbsp; / &nbsp; Portable skill</div><h3>Visual design Q&amp;A</h3><p>A standalone adaptation for your project. Unzip the folder into <code>.agents/skills/</code> and ask Codex to run a visual design round. Includes an offline workflow.</p><div class="actions"><a class="button" href="visual-design-round.zip" download>Download skill ↓</a></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a href="../">Tashi D</a><a href="../case-studies/">Case studies</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -35,6 +35,7 @@
     </div>
     <div class="files">
       {% if entry.pdf %}<a href="/{{ entry.slug }}/{{ entry.pdf }}">Read PDF ↗</a>{% endif %}
+      {% if entry.brief %}<a href="/{{ entry.slug }}/{{ entry.brief }}" download>Agent brief ↓</a>{% endif %}
       {% if entry.image %}<a href="/{{ entry.slug }}/{{ entry.image }}" download>Save image ↓</a>{% endif %}
       {% if entry.demo %}<a href="/{{ entry.slug }}/{{ entry.demo }}">Watch the example ↗</a>{% endif %}
     </div>
