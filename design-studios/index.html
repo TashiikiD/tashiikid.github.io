@@ -16,14 +16,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/mark.svg">
 <link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="round.css">
 <script defer src="study.js"></script>
+<script defer src="round.js"></script>
 </head>
 <body id="top">
 <header>
   <nav class="wrap">
     <a href="../case-studies/" class="back"><span aria-hidden="true">←</span> Case studies</a>
     <a href="#findings">Inside the studios</a><a href="#experiment">Try the studio</a>
-    <a href="#resources">Guide &amp; brief <span aria-hidden="true">↓</span></a>
+    <a href="#resources">Guide &amp; skill <span aria-hidden="true">↓</span></a>
   </nav>
 </header>
 <main>
@@ -153,9 +155,44 @@
         <article><div class="label">Markdown &nbsp; / &nbsp; Template</div><h3>Agent brief</h3><p>Give an agent one system to trace, a rule to vary and a design question. Ask for a playable comparison you can both reopen.</p>
         <div class="actions"><a class="button" href="Studio-Agent-Brief.md" download>Download brief <span aria-hidden="true">↓</span></a><button id="copy" hidden>Copy brief</button></div>
         <p class="feedback" role="status"></p><textarea id="manual" hidden readonly aria-label="Agent brief to copy"></textarea></article>
-        <article><div class="label">Codex &nbsp; / &nbsp; Portable skill</div><h3>Visual design Q&amp;A</h3><p>A standalone adaptation for your project. Unzip the folder into <code>.agents/skills/</code> and ask Codex to run a visual design round. Includes an offline workflow.</p><div class="actions"><a class="button" href="visual-design-round.zip" download>Download skill ↓</a></div></article>
+        <article id="skill">
+          <div class="label">Codex &nbsp; / &nbsp; Portable skill</div>
+          <h3>Visual design Q&amp;A</h3>
+          <p>Give Codex a design problem. The skill guides it to build a visual questionnaire with up to ten linked questions, show the trade-offs and turn your answers into a decision brief.</p>
+          <div class="actions"><a class="button" href="visual-design-round.zip" download>Download skill ↓</a><a href="#skill-demo">Try 3 questions ↓</a></div>
+          <details><summary>What’s in the ZIP?</summary>
+            <p>One Markdown file with instructions for Codex. Unzip the <code>visual-design-round</code> folder into <code>.agents/skills/</code> in your project. Then try a prompt like this one.</p>
+            <p>“Use <code>$visual-design-round</code> to help me design a village in the sky. Give me three linked questions about where people live, how they collect water and how they handle a drought. Illustrate each choice and let me save my decisions.”</p>
+          </details>
+        </article>
       </div>
     </div>
+  </div>
+</section>
+<section class="sky" id="skill-demo" aria-labelledby="sky-title">
+  <div class="wrap">
+    <div class="label">04 &nbsp; / &nbsp; Skill demo &nbsp; · &nbsp; 3 questions</div>
+    <h2 id="sky-title">Design a village in the sky</h2>
+    <p class="intro">Here’s an example of what Codex can build with the skill. Pick a home, plan its water supply and decide what happens in a drought. You’ll get a brief you can take back to your agent.</p>
+    <p class="source">Try it without installing anything. This sample runs in your browser and keeps your answers in this tab.</p>
+    <noscript>Enable JavaScript to try the three questions.</noscript>
+    <div id="sky-round" hidden>
+      <div class="sky-steps" role="group" aria-label="Questions and brief">
+        <button type="button" data-step="0">Home</button>
+        <button type="button" data-step="1">Water</button>
+        <button type="button" data-step="2">Drought</button>
+        <button type="button" data-step="3">Brief</button>
+      </div>
+      <div class="sky-meta"><span class="label" id="sky-progress"></span><button type="button" id="sky-motion" hidden></button></div>
+      <h3 id="sky-question" tabindex="-1"></h3>
+      <div id="sky-panel"></div>
+      <div class="sky-controls">
+        <button type="button" id="sky-back">← Back</button>
+        <button type="button" id="sky-clear">Clear choice</button>
+        <button type="button" id="sky-next" class="button"></button>
+      </div>
+    </div>
+    <div class="sky-end"><a href="#skill">↑ Back to the skill</a><a href="visual-design-round.zip" download>Download skill ↓</a></div>
   </div>
 </section>
 </main>
