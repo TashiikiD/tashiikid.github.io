@@ -1,15 +1,15 @@
 # Tashi D · Personal lab
 
-[Homepage](https://tashiikid.github.io/) · [All projects](https://tashiikid.github.io/projects/) · [Loopweft](https://tashiikid.github.io/loopweft/) · [Astra vs Opus](https://tashiikid.github.io/astra-vs-opus/)
+[Homepage](https://tashiikid.github.io/) · [Projects](https://tashiikid.github.io/projects/) · [Case studies](https://tashiikid.github.io/case-studies/) · [Loopweft](https://tashiikid.github.io/loopweft/) · [Astra vs Opus](https://tashiikid.github.io/astra-vs-opus/)
 
-GitHub Pages builds the site with Jekyll from the root of `main`. The homepage features Loopweft. The separate [Projects page](https://tashiikid.github.io/projects/) lists entries in the order they appear in [`_data/projects.yml`](_data/projects.yml). Adding a project leaves the introduction and featured work unchanged.
+GitHub Pages builds the site with Jekyll from the root of `main`. The homepage features Loopweft. Projects are tools, games and systems I build. Case studies document experiments I run with AI agents. Each section shows entries in the order of its own list. Adding an entry leaves the homepage feature unchanged.
 
-## Add a project
+## Add a project or case study
 
 1. Give the project a short, unique folder name like `wave-study`. This becomes its permanent URL at `https://tashiikid.github.io/wave-study/`.
-2. Put the presentation in that folder as `index.html`. Include a cover image and any files it uses. Use relative paths like `images/chart.svg` and link back to the collection with `/projects/`. A self-contained HTML file works too.
+2. Put the presentation in that folder as `index.html`. Include a cover image and any files it uses. Use relative paths like `images/chart.svg` and link back with `/projects/` or `/case-studies/`. A self-contained HTML file works too.
 3. [Upload the folder](https://github.com/TashiikiD/tashiikid.github.io/upload/main) and commit it to `main`. Only include material you want to make public.
-4. [Edit the project list](https://github.com/TashiikiD/tashiikid.github.io/edit/main/_data/projects.yml). Paste an entry like this at the top, replacing the example text and filenames. Keep the indentation. Omit the last two lines if you don’t have those downloads.
+4. Edit [the project list](https://github.com/TashiikiD/tashiikid.github.io/edit/main/_data/projects.yml) or [the case study list](https://github.com/TashiikiD/tashiikid.github.io/edit/main/_data/case_studies.yml). Paste an entry like this at the top, replacing the example text and filenames. Keep the indentation. Omit the last two lines if you don’t have those downloads.
 
 ```yaml
 - title: "Wave study"
@@ -23,16 +23,17 @@ GitHub Pages builds the site with Jekyll from the root of `main`. The homepage f
   image: comparison.png
 ```
 
-5. Commit the list to `main`. Check the [Pages deployment](https://github.com/TashiikiD/tashiikid.github.io/actions) and open [Projects](https://tashiikid.github.io/projects/). Use **Copy link** to share the new piece.
+5. Commit the list to `main`. Check the [Pages deployment](https://github.com/TashiikiD/tashiikid.github.io/actions) and open the section you updated. Use **Copy link** to share the new piece.
 
 The slug must match the folder name exactly, including capitalization. Keep it unchanged so older links still work. Use the full site path for the cover image. For an existing GitHub Pages project like Loopweft, skip the upload and use its current path as the slug.
 
-For a custom chat preview, put an `og:title`, `og:description`, and `og:image` in the project's HTML head. Use a full HTTPS URL for the image. The homepage and project collection have separate previews at `assets/personal-lab.jpg` and `assets/projects.jpg`.
+For a custom chat preview, put an `og:title`, `og:description`, and `og:image` in the project's HTML head. Use a full HTTPS URL for the image. The homepage, Projects and Case studies have separate previews in `assets/`.
 
 ## Site files
 
 - `index.html` contains the personal introduction, featured project and About section.
-- `projects/index.html` contains the reusable project layout and copy button.
+- `projects/index.html` and `case-studies/index.html` set each section’s heading, introduction and sharing metadata.
+- `_layouts/collection.html` contains the shared listing and copy button.
 - `assets/attractor.js` integrates the Lorenz trajectories and handles motion controls.
 - `assets/loopweft.svg` visualizes the [Global Polycrisis example](https://github.com/TashiikiD/loopweft/blob/main/examples/polycrisis.loopweft).
 - `assets/site.css` sets the responsive layout and typography.

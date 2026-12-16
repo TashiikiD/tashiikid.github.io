@@ -1,4 +1,9 @@
 <header class="wrap">
-<a href="/" class="wordmark"><svg viewBox="0 0 50 50" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><g transform="translate(25 25)"><ellipse rx="22" ry="8" transform="rotate(-60)"/><ellipse rx="22" ry="8"/><ellipse rx="22" ry="8" transform="rotate(60)"/><circle r="2.6" fill="currentColor"/></g></svg>Tashi D</a>
-<nav><a href="/projects/">Projects</a><a href="/#about">About</a><a class="gh" href="https://github.com/TashiikiD">GitHub <span>↗</span></a></nav>
+<a href="/" class="wordmark" aria-label="Tashi D home"><svg viewBox="0 0 50 50" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><g transform="translate(25 25)"><ellipse rx="22" ry="8" transform="rotate(-60)"/><ellipse rx="22" ry="8"/><ellipse rx="22" ry="8" transform="rotate(60)"/><circle r="2.6" fill="currentColor"/></g></svg>Tashi D</a>
+<nav aria-label="Main">
+  <a href="/projects/"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+  <a href="/case-studies/"{% if page.url == '/case-studies/' %} aria-current="page"{% endif %}>Case studies</a>
+  <a href="/#about">About</a>
+  <a class="gh" href="https://github.com/TashiikiD">GitHub <span>↗</span></a>
+</nav>
 </header>

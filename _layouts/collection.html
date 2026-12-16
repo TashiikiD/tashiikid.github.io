@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} — Tashi D</title>
+<meta name="theme-color" content="#070b10">
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title | escape }} — Tashi D">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.preview | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body id="top">
+{% include header.html %}
+<main class="wrap archive">
+<h1>{{ page.title | escape }}<span>.</span></h1>
+<p class="intro">{{ page.description | escape }}</p>
+{% assign entries = site.data[page.list] %}
+{% for entry in entries %}
+<article class="feature">
+  <a class="cover" href="/{{ entry.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ entry.cover }}" alt="{{ entry.alt | escape }}" width="960" height="680"></a>
+  <div class="info">
+    <div class="small lit">{{ entry.category | escape }} &nbsp; / &nbsp; {{ entry.year }}</div>
+    <h2><a href="/{{ entry.slug }}/">{{ entry.title | escape }}</a></h2>
+    <p>{{ entry.summary | escape }}</p>
+    <div class="actions">
+      <a class="go" href="/{{ entry.slug }}/">{{ page.action | escape }} <span>↗</span></a>
+      <button type="button" data-copy="/{{ entry.slug }}/" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy link</span></button>
+    </div>
+    <div class="files">
+      {% if entry.pdf %}<a href="/{{ entry.slug }}/{{ entry.pdf }}">Read PDF ↗</a>{% endif %}
+      {% if entry.image %}<a href="/{{ entry.slug }}/{{ entry.image }}" download>Save image ↓</a>{% endif %}
+      {% if entry.demo %}<a href="/{{ entry.slug }}/{{ entry.demo }}">Watch the example ↗</a>{% endif %}
+    </div>
+  </div>
+</article>
+{% endfor %}
+</main>
+<footer class="wrap"><a href="/">Tashi D</a><a href="https://github.com/TashiikiD">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<script>
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    button.hidden = false;
+    const label = button.querySelector('span');
+    let timer;
+    button.onclick = async () => {
+      const url = new URL(button.dataset.copy, location.href).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = 'Copied!';
+        clearTimeout(timer);
+        timer = setTimeout(() => label.textContent = 'Copy link', 2500);
+      } catch {
+        window.prompt('Copy this link', url);
+      }
+    };
+  });
+</script>
+</body>
+</html>

@@ -6,12 +6,3 @@
   cover: /assets/loopweft.svg
   alt: The connections between seven domains in the Global Polycrisis example.
   demo: demo/
-- title: Astra vs Opus
-  slug: astra-vs-opus
-  category: Computational physics
-  year: 2026
-  summary: Two AI models had two hours to solve four physics problems. Both found the two hidden planets. At high effort, both reported a third that wasn’t there.
-  cover: /astra-vs-opus/cover.jpg
-  alt: A ringed planet eclipses a star, its edge lit by a thin arc of fire.
-  pdf: Astra-vs-Opus.pdf
-  image: Astra-vs-Opus.png
