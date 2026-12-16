@@ -64,20 +64,138 @@
     pen.fillStyle=light;pen.fillRect(x-29,y-29,58,58);
     pen.fillStyle='white';pen.beginPath();pen.arc(x,y,4.5,0,tau);pen.fill();
   }
+  // A discrete map jumps between points. Plot the density of the iterates
+  // instead of connecting them with straight lines across the empty spaces.
+  function makeCloud(which) {
+    const clifford = which === 1;
+    const width = canvas.width, height = canvas.height;
+    const count = Math.round(width * height * .19);
+    const seeds = new Float32Array(count * 2);
+    const points = new Float32Array(count * 2);
+    const zones = new Uint16Array(width);
+    const field = new Float32Array(width * height);
+    const image = pen.createImageData(width, height);
+    const pixels = new Uint32Array(image.data.buffer);
+    const rotation = clifford ? -.15 : .22;
+    const cs = Math.cos(rotation), sn = Math.sin(rotation);
+    // Reuse the same orbit samples for every frame to avoid random flicker.
+    let x=.15, y=.36;
+    for (let i=-950; i<count; i++) {
+      const u = clifford ? Math.sin(-1.4*y)+Math.cos(-1.4*x) : Math.sin(1.4*y)-Math.cos(-2.3*x);
+      y = clifford ? Math.sin(1.6*x)+.7*Math.cos(1.6*y) : Math.sin(2.4*x)-Math.cos(-2.1*y);
+      x = u;
+      if (i>=0) { seeds[2*i]=x; seeds[2*i+1]=y; }
+    }
+
+    // Cache a teal-to-gold exposure curve. Dense creases approach white.
+    const palette = new Uint32Array(128*256);
+    const swatch = new Uint8ClampedArray(palette.buffer);
+    for (let i=0; i<128; i++) {
+      const mix = Math.max(0,Math.min(1,(i-37)/52));
+      for (let j=1; j<256; j++) {
+        const off = (i*256+j)*4;
+        const value = 1-Math.exp(-Math.pow(j/14,.79));
+        const hot = 1-Math.exp(-j*j/9200);
+        swatch[off] = (54+201*mix)*value+180*hot;
+        swatch[off+1] = (227-98*mix)*value+94*hot;
+        swatch[off+2] = (242-193*mix)*value+126*hot;
+        swatch[off+3] = 255;
+      }
+    }
+    // Fixed sine samples keep the inner loop inexpensive on phones.
+    const unit = 65536/tau;
+    const table = new Float32Array(65536);
+    for(let i=0;i<table.length;i++) table[i]=Math.sin(i/unit);
+    const sine = a=>table[Math.round(a*unit)&65535];
+    const cosine = a=>table[(Math.round(a*unit)+16384)&65535];
+    let first = true;
+    return (time, elapsed) => {
+      const t = time/1000;
+      const a = clifford ? -1.4+.14*Math.sin(.56*t) : 1.4+.24*Math.sin(.56*t);
+      const b = clifford ? 1.6+.13*Math.sin(.71*t) : -2.3+.25*Math.sin(.65*t);
+      const c = clifford ? 1+.12*Math.sin(.41*t) : 2.4+.22*Math.sin(.45*t);
+      const d = clifford ? .7+.13*Math.sin(.8*t) : -2.1+.19*Math.sin(.79*t);
+      let left=3, right=-3, top=3, bottom=-3;
+      for(let i=0;i<seeds.length;i+=2) {
+        let x=seeds[i],y=seeds[i+1];
+        // Three passes let changes propagate through successive folds.
+        for(let j=0;j<3;j++){
+          const next = clifford ? sine(a*y)+c*cosine(a*x) : sine(a*y)-cosine(b*x);
+          y = clifford ? sine(b*x)+d*cosine(b*y) : sine(c*x)-cosine(d*y);
+          x=next;
+        }
+        const u=x*cs-y*sn, v=x*sn+y*cs;
+        points[i]=u;points[i+1]=v;
+        left=Math.min(left,u);right=Math.max(right,u);
+        top=Math.min(top,v);bottom=Math.max(bottom,v);
+      }
+      const k=Math.min((width-16)/(right-left),(height-16)/(bottom-top));
+      const cx=(width-(left+right)*k)*.5, cy=(height-(top+bottom)*k)*.5;
+      const retain=first?0:Math.exp(-elapsed/50);
+      first=false;
+      for(let p=0;p<field.length;p++) field[p]*=retain;
+      const gain=(1-retain)*1.16;
+      for(let i=0;i<points.length;i+=2){
+        const x=points[i]*k+cx, y=points[i+1]*k+cy;
+        const ix=x|0, iy=y|0, u=x-ix,v=y-iy, p=iy*width+ix;
+        field[p]+=gain*(1-u)*(1-v); field[p+1]+=gain*u*(1-v);
+        field[p+width]+=gain*(1-u)*v; field[p+width+1]+=gain*u*v;
+      }
+      const shift=8*Math.sin(t*.74);
+      for(let col=0;col<width;col++){
+        zones[col]=Math.max(0,Math.min(127,(col/width*128+shift)|0))*256;
+      }
+      for(let p=0;p<field.length;){
+        for(let col=0;col<width;col++,p++){
+          pixels[p]=palette[zones[col]+Math.min(255,field[p]*26|0)];
+        }
+      }
+      pen.putImageData(image,0,0);
+      // A few brighter samples follow the moving sheets of points.
+      for(let i=0;i<76;i++){
+        const p=2*Math.floor(i*count/76);
+        const light=.5+.5*Math.cos(i*2.4+t*1.65);
+        if(light<.55)continue;
+        const x=points[p]*k+cx,y=points[p+1]*k+cy;
+        const radius=width/65;
+        const glow=pen.createRadialGradient(x,y,0,x,y,radius);
+        glow.addColorStop(0,'white');
+        glow.addColorStop(.1,'#ffffffe0');
+        glow.addColorStop(.22,x<width*.5?'#63fffebb':'#ffc96eaa');
+        glow.addColorStop(1,'transparent');
+        pen.globalAlpha=(light-.55)*1.8;
+        pen.fillStyle=glow;
+        pen.fillRect(x-radius,y-radius,radius*2,radius*2);
+      }
+      pen.globalAlpha=1;
+    };
+  }
+
+  const clocks=[0,0,0];
+  let cloud=null;
+  function render(elapsed){
+    if (selected===0) {
+      pen.clearRect(0,0,canvas.width,canvas.height);
+      for(const s of tracks) trace(s,elapsed);
+    } else {
+      clocks[selected]+=elapsed;
+      cloud(clocks[selected],elapsed);
+    }
+  }
   function draw(time) {
-    const dt = last ? Math.min(55,time-last) : 0;
-    last=time;
-    pen.clearRect(0,0,1350,1020);
-    for(const s of tracks) trace(s,dt);
+    const dt = last ? time-last : 0;
+    if (!last || !selected || dt>=31) {
+      last=time;
+      render(Math.min(80,dt));
+    }
     request=requestAnimationFrame(draw);
   }
   function sync(){
-    cancelAnimationFrame(request);last=0;
+    cancelAnimationFrame(request);
+    last=0;
     toggle.setAttribute('aria-label',playing?'Pause animation':'Play animation');
     toggle.classList.toggle('paused',!playing);
-    toggle.hidden=selected!==0;
-    canvas.hidden=selected!==0;
-    if(!selected && playing && visible && !document.hidden)request=requestAnimationFrame(draw);
+    if(playing && visible && !document.hidden)request=requestAnimationFrame(draw);
   }
   toggle.onclick=()=>{playing=!playing;sync()};
   reduced.addEventListener('change',()=>{playing=!reduced.matches;sync()});
@@ -85,8 +203,14 @@
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(figure);
   function change(step) {
     selected=(selected+step+systems.length)%systems.length;
-    const [key,name,description]=systems[selected];
-    still.src='assets/'+key+'.webp';
+    const [,name,description]=systems[selected];
+    // Paint the maps immediately, even while paused. No download is needed.
+    const width=selected ? (figure.clientWidth<480 ? 630 : 900) : 1350;
+    canvas.width=width;
+    canvas.height=width*34/45;
+    cloud=selected ? makeCloud(selected) : null;
+    still.style.opacity=selected?'0':'1';
+    render(0);
     still.alt=description;
     label.textContent='0'+(selected+1)+' / '+name;
     sync();
