@@ -1,4 +1,1 @@
-<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-<g fill="#e54b1b" transform="rotate(12 20 20)">
-<path d="M17 0h6v15l10-10 4 4-10 10h13v6H26l9 9-4 4-9-9v11h-6V28L7 37l-4-4 9-9H0v-6h13L4 9l4-4 9 9z"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" color="#73ecdd" viewBox="0 0 50 50" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><g transform="translate(25 25)"><ellipse rx="22" ry="8" transform="rotate(-60)"/><ellipse rx="22" ry="8"/><ellipse rx="22" ry="8" transform="rotate(60)"/><circle r="2.6" fill="currentColor"/></g></svg>

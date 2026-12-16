@@ -4,63 +4,68 @@ layout: null
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Tashi D — Selected work</title>
-  <meta name="description" content="Interactive projects, experiments and presentations by Tashi D.">
-  <link rel="canonical" href="https://tashiikid.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Tashi D — Selected work">
-  <meta property="og:description" content="Explore my projects, read the presentations and see the results for yourself.">
-  <meta property="og:url" content="https://tashiikid.github.io/">
-  <meta property="og:image" content="https://tashiikid.github.io/assets/portfolio.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="assets/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tashi D — Personal lab</title>
+<meta name="theme-color" content="#070b10">
+<meta name="description" content="I study the Polycrisis and build interactive tools, simulations, and games that show how simple rules can produce complex behavior.">
+<link rel="canonical" href="https://tashiikid.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tashi D — Personal lab">
+<meta property="og:description" content="I study the Polycrisis and build interactive tools, simulations, and games that show how simple rules can produce complex behavior.">
+<meta property="og:url" content="https://tashiikid.github.io/">
+<meta property="og:image" content="https://tashiikid.github.io/assets/personal-lab.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-<header>
-  <a href="./" class="signature"><img src="assets/mark.svg" alt="" width="36" height="36">Tashi D</a>
-  <a class="profile" href="https://github.com/TashiikiD">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-</header>
+<body id="top">
+{% include header.html %}
 <main>
-  <h1>Selected <em>work</em></h1>
-  {% for project in site.data.projects %}
-  <article>
-    <a class="cover" href="{{ project.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ project.slug }}/{{ project.cover }}" alt="{{ project.alt | escape }}" {% unless forloop.first %}loading="lazy"{% endunless %}></a>
-    <div class="info">
-      <div class="meta">{{ project.category | escape }} <span>/</span> {{ project.year }}</div>
-      <h2><a href="{{ project.slug }}/">{{ project.title | escape }}</a></h2>
-      <p>{{ project.summary | escape }}</p>
-      <div class="actions">
-        <a class="open" href="{{ project.slug }}/">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        <button type="button" data-copy="{{ project.slug }}/" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy link</span></button>
-      </div>
-      <div class="files">
-        {% if project.pdf %}<a href="{{ project.slug }}/{{ project.pdf }}">Read PDF ↗</a>{% endif %}
-        {% if project.image %}<a href="{{ project.slug }}/{{ project.image }}" download>Save image ↓</a>{% endif %}
-      </div>
+<section class="hero wrap">
+<div class="bio">
+<div class="small lit"><b></b> Personal lab</div>
+<h1>Tashi D<span>.</span></h1>
+<p>I study the <strong>Polycrisis</strong>. I build interactive tools, simulations, and games that show how simple rules can produce complex behavior.</p>
+<div class="actions"><a class="go" href="/projects/">Explore projects <span>↗</span></a><a class="quiet" href="#about">About me <span>↓</span></a></div>
+</div>
+<figure class="figure">
+<div class="visual">
+<img src="assets/lorenz.webp" width="1350" height="1020" fetchpriority="high" alt="Two spiralling wings of the Lorenz attractor, teal on the left and amber on the right.">
+<canvas width="1350" height="1020" aria-hidden="true"></canvas>
+</div>
+<figcaption>
+  <output class="small" aria-live="polite">01 / Lorenz attractor</output>
+  <div class="controls" hidden>
+    <button type="button" aria-label="Pause animation" class="motion"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path class="stop" d="M5 4h3v12H5zM12 4h3v12h-3z"/><path class="play" d="M5 3l12 7-12 7z"/></svg></button>
+    <button type="button" aria-label="Previous system" data-step="-1">←</button>
+    <button type="button" aria-label="Next system" data-step="1">→</button>
+  </div>
+</figcaption>
+</figure>
+</section>
+<section class="selected wrap" id="featured">
+  <div class="sect"><h2>Featured project</h2><a href="/projects/">All projects ↗</a></div>
+  <article class="feature">
+    <a href="/loopweft/demo/" class="cover" aria-label="Explore the Global Polycrisis map in Loopweft"><img src="/assets/loopweft.svg" alt="A circular map of connections across seven domains in the Global Polycrisis example." width="960" height="680"></a>
+    <div>
+      <div class="small lit">Open-source tool</div>
+      <h3><a href="/loopweft/">Loopweft</a></h3>
+      <p>I built Loopweft to show how one change can ripple through a system. Draw a map, link the evidence, and reveal the connections one step at a time.</p>
+      <p>My Polycrisis example traces 132 connections between 41 variables, from climate heating to the way societies respond.</p>
+      <div class="actions"><a class="go" href="/loopweft/">Open Loopweft <span>↗</span></a><a class="quiet" href="/loopweft/demo/">Watch the example <span>↗</span></a></div>
     </div>
   </article>
-  {% endfor %}
+</section>
+<section class="about wrap" id="about">
+  <h2>About me</h2>
+  <div><p>I’m Tashi. I study the Polycrisis, how crises in areas like energy, food, and climate interact and amplify one another.</p>
+  <p>How might a spike in energy prices change what people pay for food? Where could a small intervention interrupt that chain?</p>
+  <p>I draw maps to trace those connections. I build simulations and games so people can change the rules and see what happens.</p>
+  <p>Working on a related question? Find me on <a href="https://github.com/TashiikiD">GitHub ↗</a>.</p></div>
+</section>
 </main>
-<script>
-  document.querySelectorAll('[data-copy]').forEach(button => {
-    button.hidden = false;
-    const label = button.querySelector('span');
-    let timer;
-    button.onclick = async () => {
-      const url = new URL(button.dataset.copy, location.href).href;
-      try {
-        await navigator.clipboard.writeText(url);
-        label.textContent = 'Copied!';
-        clearTimeout(timer);
-        timer = setTimeout(() => label.textContent = 'Copy link', 2500);
-      } catch {
-        window.prompt('Copy this project link', url);
-      }
-    };
-  });
-</script>
+<footer class="wrap"><a href="/">Tashi D</a><a href="https://github.com/TashiikiD">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<script src="assets/attractor.js"></script>
 </body>
 </html>
