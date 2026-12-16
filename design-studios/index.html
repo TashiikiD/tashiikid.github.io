@@ -158,10 +158,13 @@
         <article id="skill">
           <div class="label">Codex &nbsp; / &nbsp; Portable skill</div>
           <h3>Visual design Q&amp;A</h3>
-          <p>Give Codex a design problem. The skill guides it to build a visual questionnaire with up to ten linked questions, show the trade-offs and turn your answers into a decision brief.</p>
+          <p>Give Codex a design problem. It can use this kit to build up to ten linked questions with illustrations, animated diagrams and a decision brief. In local mode, send a follow-up or your finished brief back to the same Codex thread.</p>
           <div class="actions"><a class="button" href="visual-design-round.zip" download>Download skill ↓</a><a href="#skill-demo">Try 3 questions ↓</a></div>
           <details><summary>What’s in the ZIP?</summary>
-            <p>One Markdown file with instructions for Codex. Unzip the <code>visual-design-round</code> folder into <code>.agents/skills/</code> in your project. Then try a prompt like this one.</p>
+            <p><strong>Included</strong> &nbsp; The visual template, fonts, animated diagrams, this sky village example and two Python scripts for building rounds and routing replies.</p>
+            <p><strong>Setup</strong> &nbsp; Unzip <code>visual-design-round</code> into your project’s <code>.agents/skills/</code> folder. The scripts use Python 3.10 or newer. New illustrations need an image generation tool or your own art.</p>
+            <p><strong>Local mode</strong> &nbsp; A local relay saves explicit sends and contacts the creating Codex thread. Background wake needs a compatible Codex queue and a running server. The standalone HTML and the public demo below work without a connection to an agent.</p>
+            <p><strong>Try this prompt</strong></p>
             <p>“Use <code>$visual-design-round</code> to help me design a village in the sky. Give me three linked questions about where people live, how they collect water and how they handle a drought. Illustrate each choice and let me save my decisions.”</p>
           </details>
         </article>
