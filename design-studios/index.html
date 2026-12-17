@@ -152,21 +152,21 @@
       <div class="spread"><a href="Design-Studio-Guide.pdf#page=3" aria-label="Read about the studio architecture on PDF page 3"><img loading="lazy" width="490" height="663" src="page-3.jpg" alt="Diagram of the shared experiment record"></a><a href="Design-Studio-Guide.pdf#page=13" aria-label="Read the river experiment on PDF page 13"><img loading="lazy" width="490" height="663" src="page-13.jpg" alt="Matched river flows under two release rules"></a></div>
       <div class="downloads">
         <article><div class="label">PDF &nbsp; / &nbsp; 16 pages</div><h3>Illustrated field guide</h3><p>See how the four studios work, from a visual question round to a replayable experiment and a design review. Includes a worked river model.</p><div class="actions"><a class="button" href="Design-Studio-Guide.pdf" download>Download PDF <span aria-hidden="true">↓</span></a><a href="Design-Studio-Guide.pdf">Read online ↗</a></div></article>
-        <article><div class="label">Markdown &nbsp; / &nbsp; Template</div><h3>Agent brief</h3><p>Give an agent one system to trace, a rule to vary and a design question. Ask for a playable comparison you can both reopen.</p>
+        <article id="agent-brief"><div class="label">Markdown &nbsp; / &nbsp; Setup &amp; template</div><h3>Agent brief</h3><p>Hand this brief and the skill ZIP to your local agent in Codex or Claude Code. The brief covers setup, how each agent wakes up, and a template for your first design round.</p>
         <div class="actions"><a class="button" href="Studio-Agent-Brief.md" download>Download brief <span aria-hidden="true">↓</span></a><button id="copy" hidden>Copy brief</button></div>
         <p class="feedback" role="status"></p><textarea id="manual" hidden readonly aria-label="Agent brief to copy"></textarea></article>
         <article id="skill">
-          <div class="label">Codex &nbsp; / &nbsp; Portable skill</div>
+          <div class="label">Codex &nbsp; / &nbsp; Claude Code</div>
           <h3>Visual design Q&amp;A</h3>
-          <p>Give Codex a design problem. It can use this kit to build up to ten linked questions with illustrations, animated diagrams and a decision brief. In local mode, send a follow-up or your finished brief back to the same Codex thread.</p>
-          <p>I’ve tested automatic wake in both Codex and Claude Code. The ZIP includes the Codex relay. For Claude Code, I used a separate hook that successfully woke the originating session.</p>
+          <p>Explore up to ten linked questions with illustrations, animated diagrams and a decision brief. In local mode, follow-ups and submissions go back to the session that created the round.</p>
+          <p><a href="#agent-brief"><u>Get the agent brief for setup instructions ↑</u></a></p>
           <div class="actions"><a class="button" href="visual-design-round.zip" download>Download skill ↓</a><a href="#skill-demo">Try 3 questions ↓</a></div>
           <details><summary>What’s in the ZIP?</summary>
             <p><strong>Included</strong> &nbsp; The visual template, fonts, animated diagrams, this sky village example and two Python scripts for building rounds and routing replies.</p>
-            <p><strong>Setup</strong> &nbsp; Unzip <code>visual-design-round</code> into your project’s <code>.agents/skills/</code> folder. The scripts use Python 3.10 or newer. New illustrations need an image generation tool or your own art.</p>
-            <p><strong>Local mode</strong> &nbsp; A local relay saves explicit sends and contacts the creating Codex thread. Background wake needs a compatible Codex queue and a running server. The standalone HTML and the public demo below work without a connection to an agent.</p>
+            <p><strong>Setup</strong> &nbsp; Give your agent the <a href="Studio-Agent-Brief.md" download><u>setup brief</u></a> and this ZIP. The scripts need Python 3.10 or newer. New illustrations need an image generation tool or your own art.</p>
+            <p><strong>Local mode</strong> &nbsp; Codex can queue a message to resume the creating thread. Claude Code uses a background task that finishes when you send an answer. This public demo stays in your browser.</p>
             <p><strong>Try this prompt</strong></p>
-            <p>“Use <code>$visual-design-round</code> to help me design a village in the sky. Give me three linked questions about where people live, how they collect water and how they handle a drought. Illustrate each choice and let me save my decisions.”</p>
+            <p>“Use the visual design round skill to help me design a village in the sky. Give me three linked questions about where people live, how they collect water and how they handle a drought. Illustrate each choice and let me save my decisions.”</p>
           </details>
         </article>
       </div>
@@ -177,7 +177,7 @@
   <div class="wrap">
     <div class="label">04 &nbsp; / &nbsp; Skill demo &nbsp; · &nbsp; 3 questions</div>
     <h2 id="sky-title">Design a village in the sky</h2>
-    <p class="intro">Here’s an example of what Codex can build with the skill. Pick a home, plan its water supply and decide what happens in a drought. You’ll get a brief you can take back to your agent.</p>
+    <p class="intro">Here’s an example of what a local agent can build with the skill. Pick a home, plan its water supply and decide what happens in a drought. You’ll get a brief you can take back to your agent.</p>
     <p class="source">Try it without installing anything. This sample runs in your browser and keeps your answers in this tab.</p>
     <noscript>Enable JavaScript to try the three questions.</noscript>
     <div id="sky-round" hidden>
