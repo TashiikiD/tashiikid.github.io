@@ -71,6 +71,7 @@ nav a,.sect a,footer a{display:inline-flex;align-items:center;min-height:44px}
 .feature{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:6%;margin-top:40px}
 .cover{display:block;overflow:hidden;border-radius:8px;border:1px solid #24323b;background:#0a151c}
 .cover img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;object-position:90% 50%;transition:transform .4s ease}
+.feature .cover{position:relative}.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:90% 50%;opacity:0;transition:opacity .3s ease,transform .4s ease}.cover video.on{opacity:1}
 .feature h3,.archive h2{font-size:clamp(46px,4.5vw,70px);letter-spacing:-.065em;line-height:1.08;font-weight:530;margin:16px 0}
 .feature p,.about p{font-size:clamp(18px,1.37vw,21px);font-weight:400;color:var(--sub);line-height:1.55;letter-spacing:-.016em;max-width:56ch;text-wrap:pretty}
 .feature p + p{margin-top:14px}
@@ -91,13 +92,13 @@ footer a:first-child{margin-right:auto;color:var(--text);font-size:20px;letter-s
 [data-copy]{display:flex;align-items:center;gap:10px;border:0;border-radius:0;width:auto;font-size:16px;font-weight:520;padding:0}
 .files{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:20px;font-size:15px}
 .files a{display:inline-flex;align-items:center;min-height:44px}
-@media (hover:hover){.cover:hover img{transform:scale(1.035)}}
+@media (hover:hover){.cover:hover img,.cover:hover video{transform:scale(1.035)}}
 @media(max-width:1080px){
   .actions,.feature .actions{gap:10px 17px;flex-wrap:wrap}
   .feature{gap:4%;grid-template-columns:1fr 1fr}
   .feature .actions{font-size:15px}
   .feature .go{padding:0 17px;gap:10px}
-  .cover img{aspect-ratio:1.25;object-position:75% center}
+  .cover img{aspect-ratio:1.25;object-position:75% center}.cover video{object-position:75% center}
   .bio p{font-size:20px}
 }
 @media(max-width:850px){
@@ -124,4 +125,4 @@ footer a:first-child{margin-right:auto;color:var(--text);font-size:20px;letter-s
   h2{font-size:24px}.small{font-size:10px}
   .controls{gap:3px}.feature .actions{gap:4px 14px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cover img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cover img,.cover video{transition:none}}

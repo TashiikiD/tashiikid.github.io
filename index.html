@@ -17,7 +17,7 @@ layout: null
 <meta property="og:image" content="https://tashiikid.github.io/assets/personal-lab.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/mark.svg">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 </head>
 <body id="top">
 {% include header.html %}
@@ -47,13 +47,13 @@ layout: null
 <section class="selected wrap" id="featured">
   <div class="sect"><h2>Featured project</h2><a href="/projects/">All projects ↗</a></div>
   <article class="feature">
-    <a href="/loopweft/demo/" class="cover" aria-label="Explore the Global Polycrisis map in Loopweft"><img src="/assets/loopweft.svg" alt="A circular map of connections across seven domains in the Global Polycrisis example." width="960" height="680"></a>
+    <a href="/loopweft/" class="cover" aria-label="Open Loopweft"><img src="/assets/loopweft.jpg" alt="Glowing threads connect crises in climate, energy, food, society and politics." width="1280" height="720"><video src="/loopweft/media/hero.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
     <div>
       <div class="small lit">Open-source tool</div>
       <h3><a href="/loopweft/">Loopweft</a></h3>
       <p>I built Loopweft to show how one change can ripple through a system. Draw a map, link the evidence, and reveal the connections one step at a time.</p>
-      <p>My Polycrisis example traces 132 connections between 41 variables, from climate heating to the way societies respond.</p>
-      <div class="actions"><a class="go" href="/loopweft/">Open Loopweft <span>↗</span></a><a class="quiet" href="/loopweft/demo/">Watch the example <span>↗</span></a></div>
+      <p>The 90-second film follows one chain from war to food prices, politics and climate, then back to food. It comes from a map of 132 sourced connections you can explore yourself.</p>
+      <div class="actions"><a class="go" href="/loopweft/">Open Loopweft <span>↗</span></a><a class="quiet" href="/loopweft/#film">Watch the film <span>↗</span></a></div>
     </div>
   </article>
 </section>
@@ -67,5 +67,16 @@ layout: null
 </main>
 <footer class="wrap"><a href="/">Tashi D</a><a href="https://github.com/TashiikiD">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
 <script src="assets/attractor.js?v=2"></script>
+<script>
+  // The featured cover moves while the pointer or keyboard focus is on it.
+  const cover = document.querySelector('.feature .cover');
+  const loop = cover.querySelector('video');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const play = () => { if (!calm.matches) loop.play().catch(() => {}); };
+  loop.addEventListener('playing', () => loop.classList.add('on'));
+  cover.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') play(); });
+  cover.addEventListener('focus', play);
+  for (const leave of ['pointerleave', 'blur']) cover.addEventListener(leave, () => { loop.pause(); loop.classList.remove('on'); });
+</script>
 </body>
 </html>

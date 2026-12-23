@@ -36,7 +36,7 @@ For a custom chat preview, put an `og:title`, `og:description`, and `og:image` i
 - `projects/index.html` and `case-studies/index.html` set each section’s heading, introduction and sharing metadata.
 - `_layouts/collection.html` contains the shared listing and copy button.
 - `assets/attractor.js` integrates the Lorenz trajectories and handles motion controls.
-- `assets/loopweft.svg` visualizes the [Global Polycrisis example](https://github.com/TashiikiD/loopweft/blob/main/examples/polycrisis.loopweft).
+- `assets/loopweft.jpg` is a still from the [Loopweft](https://tashiikid.github.io/loopweft/) page, whose moving version plays on the homepage when you point at it. It shows the [Global Polycrisis example](https://github.com/TashiikiD/loopweft/blob/main/examples/polycrisis.loopweft).
 - `assets/site.css` sets the responsive layout and typography.
 - `assets/` includes local DM Sans, Instrument Serif and IBM Plex Mono fonts with their licenses.
 - `astra-vs-opus/reports/` contains the four individual, downloadable reports.
